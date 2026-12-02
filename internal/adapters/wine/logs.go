@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bnema/bnetctl/internal/adapters/env"
+	"github.com/bnema/bnetctl/internal/domain"
 )
 
 const (
@@ -26,7 +26,7 @@ func (a *Adapter) launchStderr() *os.File {
 		return os.Stderr
 	}
 	a.log.Info("Wine stderr log", "path", file.Name())
-	if debug, set := os.LookupEnv("BNETCTL_WINEDEBUG"); set && debug != env.DefaultWineDebug {
+	if debug, set := os.LookupEnv("BNETCTL_WINEDEBUG"); set && debug != domain.DefaultWineDebug && debug != domain.DebugWineDebug {
 		a.log.Warn("custom WINEDEBUG can produce large logs", "path", file.Name())
 	}
 	return file

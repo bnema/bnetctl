@@ -28,7 +28,7 @@ var launchCmd = &cobra.Command{
 func init() {
 	registerDisplayDriverFlag(launchCmd, &displayDriver)
 	launchCmd.Flags().BoolVar(&noHDR, "no-hdr", false, "Disable automatic Wayland HDR")
-	launchCmd.Flags().BoolVar(&launchDebug, "debug", false, "Add timestamps and graphics diagnostics to the Wine log")
+	launchCmd.Flags().BoolVar(&launchDebug, "debug", false, "Add timestamps and vkd3d-proton diagnostics to the Wine log (bnetctl logs: --verbose)")
 	rootCmd.AddCommand(launchCmd)
 }
 

@@ -29,6 +29,14 @@ type WineRuntime struct {
 	VKD3DSetupBin string
 }
 
+const (
+	// DefaultWineDebug keeps errors and Wayland driver warnings at low cost.
+	DefaultWineDebug = "err+all,warn+waylanddrv"
+	// DebugWineDebug adds Wine tick timestamps and process IDs to every line,
+	// so freezes and crashes can be matched to a time and a process.
+	DebugWineDebug = "+timestamp,+pid," + DefaultWineDebug
+)
+
 // WineEnv holds the environment variables needed to run Wine
 type WineEnv struct {
 	// Vars is the map of environment variables to set.

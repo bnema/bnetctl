@@ -174,7 +174,8 @@ func TestCustomWineDebugWarning(t *testing.T) {
 		set, warn   bool
 	}{
 		{name: "unset"},
-		{name: "default", set: true, value: "err+all,warn+waylanddrv"},
+		{name: "default", set: true, value: domain.DefaultWineDebug},
+		{name: "debug", set: true, value: domain.DebugWineDebug},
 		{name: "disabled", set: true, value: "-all", warn: true},
 		{name: "empty", set: true, warn: true},
 	} {
