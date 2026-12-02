@@ -16,6 +16,7 @@ import (
 
 var displayDriver string
 var noHDR bool
+var launchDebug bool
 
 var launchCmd = &cobra.Command{
 	Use:     "launch",
@@ -27,6 +28,7 @@ var launchCmd = &cobra.Command{
 func init() {
 	registerDisplayDriverFlag(launchCmd, &displayDriver)
 	launchCmd.Flags().BoolVar(&noHDR, "no-hdr", false, "Disable automatic Wayland HDR")
+	launchCmd.Flags().BoolVar(&launchDebug, "debug", false, "Add timestamps and graphics diagnostics to the Wine log")
 	rootCmd.AddCommand(launchCmd)
 }
 
@@ -58,7 +60,12 @@ func runLaunch(cmd *cobra.Command, args []string) error {
 		} else {
 			log.Info("hdr env", "enabled", enabled, "reason", reason)
 		}
-		return env.BuildGPUEnvForDisplayHDR(driver, noHDR)
+		wineEnv := env.BuildGPUEnvForDisplayHDR(driver, noHDR)
+		if launchDebug {
+			env.ApplyDebugEnv(wineEnv)
+			log.Info("debug diagnostics enabled", "WINEDEBUG", wineEnv.Vars["WINEDEBUG"])
+		}
+		return wineEnv
 	}, log, env.BattleNetArgsForDisplay(driver)...)
 
 	log.Info("launching battle.net")

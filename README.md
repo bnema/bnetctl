@@ -52,6 +52,7 @@ bnetctl launch                          # Launch with native Wayland
 bnetctl install --display-driver x11     # Install through X11/XWayland
 bnetctl launch --display-driver x11      # Launch through X11/XWayland
 bnetctl launch --no-hdr                  # Disable automatic HDR settings
+bnetctl launch --debug                   # Timestamped Wine log and graphics diagnostics
 bnetctl desktop add                     # Add Wayland and X11 menu entries
 bnetctl desktop remove                  # Remove menu entries
 bnetctl kill                            # Stop Battle.net and leftover Wine processes
@@ -127,6 +128,12 @@ X11 mode leaves the user's HDR environment untouched.
   The path is reported once at info level; Wine stdout and bnetctl's own
   terminal logs are unchanged. If log setup fails, bnetctl warns and leaves
   Wine stderr on the terminal.
+- **Freezes and crashes:** `bnetctl launch --debug` adds Wine timestamps and
+  process IDs (`+timestamp,+pid`), vkd3d-proton warnings (`VKD3D_DEBUG=warn`)
+  and GPU breadcrumbs (`VKD3D_CONFIG=breadcrumbs`) that report the commands in
+  flight on a device loss. The cost is low. `BNETCTL_WINEDEBUG`, `VKD3D_DEBUG`
+  and `VKD3D_CONFIG` still apply; breadcrumbs are appended to `VKD3D_CONFIG`.
+  World of Warcraft writes its own crash reports to `<client>/Errors/`.
 
 ## Directories
 

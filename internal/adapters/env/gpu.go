@@ -147,7 +147,7 @@ func BuildGPUEnvForDisplayHDR(driver DisplayDriver, noHDR bool) *domain.WineEnv 
 	env.Vars["WINEFSYNC"] = "1"
 
 	// Keep low-cost problem diagnostics unless explicitly overridden.
-	env.Vars["WINEDEBUG"] = "err+all,warn+waylanddrv"
+	env.Vars["WINEDEBUG"] = DefaultWineDebug
 	if debug, set := os.LookupEnv("BNETCTL_WINEDEBUG"); set {
 		env.Vars["WINEDEBUG"] = debug
 	}
